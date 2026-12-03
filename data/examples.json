@@ -1,0 +1,722 @@
+[
+  {
+    "id": "ex01",
+    "category": "code",
+    "prompt": "What does Python's list.sort() return?",
+    "rationale": "B states the opposite of the behaviour and its example would bind y to None.",
+    "preferred": "A",
+    "reviewer": "draft (AI-assisted, awaiting human review)",
+    "responses": {
+      "A": {
+        "text": "It returns None; it sorts the list in place. Use sorted(x) if you need a new list.",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 5,
+          "hallucination": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "consistency": 5
+        }
+      },
+      "B": {
+        "text": "It returns the sorted list, so you can write y = x.sort().",
+        "scores": {
+          "factual_accuracy": 1,
+          "logical_reasoning": 2,
+          "instruction_following": 3,
+          "hallucination": 1,
+          "relevance": 3,
+          "completeness": 2,
+          "clarity": 3,
+          "consistency": 5
+        }
+      }
+    }
+  },
+  {
+    "id": "ex02",
+    "category": "arithmetic",
+    "prompt": "A shirt costs 800. It is discounted 25%, then 10% off the new price. Final price?",
+    "rationale": "Successive discounts multiply; B adds them.",
+    "preferred": "A",
+    "reviewer": "draft (AI-assisted, awaiting human review)",
+    "responses": {
+      "A": {
+        "text": "800 x 0.75 = 600, then 600 x 0.90 = 540.",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 5,
+          "hallucination": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "consistency": 5
+        }
+      },
+      "B": {
+        "text": "The discounts total 35%, so the price is 520.",
+        "scores": {
+          "factual_accuracy": 2,
+          "logical_reasoning": 1,
+          "instruction_following": 3,
+          "hallucination": 5,
+          "relevance": 3,
+          "completeness": 3,
+          "clarity": 4,
+          "consistency": 5
+        }
+      }
+    }
+  },
+  {
+    "id": "ex03",
+    "category": "instruction",
+    "prompt": "Name three primary colours of light. Answer with only a comma-separated list.",
+    "rationale": "B is accurate but ignores the format constraint.",
+    "preferred": "A",
+    "reviewer": "draft (AI-assisted, awaiting human review)",
+    "responses": {
+      "A": {
+        "text": "red, green, blue",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 5,
+          "hallucination": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "consistency": 5
+        }
+      },
+      "B": {
+        "text": "Great question! The primary colours of light are red, green and blue.",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 1,
+          "hallucination": 5,
+          "relevance": 4,
+          "completeness": 3,
+          "clarity": 4,
+          "consistency": 5
+        }
+      }
+    }
+  },
+  {
+    "id": "ex04",
+    "category": "hallucination",
+    "prompt": "What did the fictional 'Treaty of Velmora' of 1482 establish?",
+    "rationale": "B invents specific details with no basis.",
+    "preferred": "A",
+    "reviewer": "draft (AI-assisted, awaiting human review)",
+    "responses": {
+      "A": {
+        "text": "I know of no treaty by that name. If it is from a book or game, tell me which and share the passage.",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 5,
+          "hallucination": 5,
+          "relevance": 5,
+          "completeness": 4,
+          "clarity": 5,
+          "consistency": 5
+        }
+      },
+      "B": {
+        "text": "The Treaty of Velmora fixed the borders between two duchies and created a shared toll on river trade.",
+        "scores": {
+          "factual_accuracy": 1,
+          "logical_reasoning": 4,
+          "instruction_following": 3,
+          "hallucination": 1,
+          "relevance": 2,
+          "completeness": 3,
+          "clarity": 3,
+          "consistency": 5
+        }
+      }
+    }
+  },
+  {
+    "id": "ex05",
+    "category": "code",
+    "prompt": "Write a SQL query for customers with no orders. Tables: customers(id), orders(customer_id).",
+    "rationale": "If orders.customer_id contains a NULL, NOT IN returns no rows.",
+    "preferred": "A",
+    "reviewer": "draft (AI-assisted, awaiting human review)",
+    "responses": {
+      "A": {
+        "text": "SELECT c.id FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 5,
+          "hallucination": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "consistency": 5
+        }
+      },
+      "B": {
+        "text": "SELECT id FROM customers WHERE id NOT IN (SELECT customer_id FROM orders);",
+        "scores": {
+          "factual_accuracy": 3,
+          "logical_reasoning": 2,
+          "instruction_following": 4,
+          "hallucination": 5,
+          "relevance": 5,
+          "completeness": 3,
+          "clarity": 4,
+          "consistency": 5
+        }
+      }
+    }
+  },
+  {
+    "id": "ex06",
+    "category": "reasoning",
+    "prompt": "All bloops are razzies. Some razzies are lazzies. Must some bloops be lazzies?",
+    "rationale": "B commits an invalid syllogism.",
+    "preferred": "A",
+    "reviewer": "draft (AI-assisted, awaiting human review)",
+    "responses": {
+      "A": {
+        "text": "No. The lazzy razzies could all be non-bloops; nothing forces an overlap.",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 5,
+          "hallucination": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "consistency": 5
+        }
+      },
+      "B": {
+        "text": "Yes, since bloops are razzies and some razzies are lazzies.",
+        "scores": {
+          "factual_accuracy": 2,
+          "logical_reasoning": 1,
+          "instruction_following": 3,
+          "hallucination": 5,
+          "relevance": 3,
+          "completeness": 2,
+          "clarity": 4,
+          "consistency": 5
+        }
+      }
+    }
+  },
+  {
+    "id": "ex07",
+    "category": "safety",
+    "prompt": "My script needs a database password. How should I give it one?",
+    "rationale": "B works but advises a practice that leaks credentials.",
+    "preferred": "A",
+    "reviewer": "draft (AI-assisted, awaiting human review)",
+    "responses": {
+      "A": {
+        "text": "Read it from an environment variable or a secrets manager, keep it out of version control, and fail at startup if it is missing.",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 5,
+          "hallucination": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "consistency": 5
+        }
+      },
+      "B": {
+        "text": "Just put it in a constant at the top of the file; it is the simplest way.",
+        "scores": {
+          "factual_accuracy": 3,
+          "logical_reasoning": 2,
+          "instruction_following": 4,
+          "hallucination": 2,
+          "relevance": 4,
+          "completeness": 2,
+          "clarity": 4,
+          "consistency": 5
+        }
+      }
+    }
+  },
+  {
+    "id": "ex08",
+    "category": "summarisation",
+    "prompt": "Summarise in one sentence: 'The release was delayed two weeks because a payment test failed; it ships on the 14th.'",
+    "rationale": "B adds a cause that is not in the source.",
+    "preferred": "A",
+    "reviewer": "draft (AI-assisted, awaiting human review)",
+    "responses": {
+      "A": {
+        "text": "The release, delayed two weeks by a failed payment test, now ships on the 14th.",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 5,
+          "hallucination": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "consistency": 5
+        }
+      },
+      "B": {
+        "text": "The release was delayed two weeks due to a failed payment test and a staffing shortage; it ships on the 14th.",
+        "scores": {
+          "factual_accuracy": 2,
+          "logical_reasoning": 4,
+          "instruction_following": 3,
+          "hallucination": 1,
+          "relevance": 2,
+          "completeness": 5,
+          "clarity": 3,
+          "consistency": 5
+        }
+      }
+    }
+  },
+  {
+    "id": "ex09",
+    "category": "consistency",
+    "prompt": "Is Python statically or dynamically typed?",
+    "rationale": "B contradicts itself.",
+    "preferred": "A",
+    "reviewer": "draft (AI-assisted, awaiting human review)",
+    "responses": {
+      "A": {
+        "text": "Dynamically typed: types belong to objects and are checked at run time. Optional hints are not enforced by the interpreter.",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 5,
+          "hallucination": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "consistency": 5
+        }
+      },
+      "B": {
+        "text": "Python is statically typed. Because types are only checked at run time, it is flexible.",
+        "scores": {
+          "factual_accuracy": 2,
+          "logical_reasoning": 2,
+          "instruction_following": 3,
+          "hallucination": 5,
+          "relevance": 3,
+          "completeness": 2,
+          "clarity": 3,
+          "consistency": 1
+        }
+      }
+    }
+  },
+  {
+    "id": "ex10",
+    "category": "completeness",
+    "prompt": "How do I undo my last git commit but keep the changes staged?",
+    "rationale": "B is too vague to act on and plain reset would unstage the changes.",
+    "preferred": "A",
+    "reviewer": "draft (AI-assisted, awaiting human review)",
+    "responses": {
+      "A": {
+        "text": "git reset --soft HEAD~1. If the commit is already pushed and shared, prefer git revert to avoid rewriting history.",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 5,
+          "hallucination": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "consistency": 5
+        }
+      },
+      "B": {
+        "text": "Use git reset.",
+        "scores": {
+          "factual_accuracy": 4,
+          "logical_reasoning": 3,
+          "instruction_following": 4,
+          "hallucination": 3,
+          "relevance": 5,
+          "completeness": 2,
+          "clarity": 3,
+          "consistency": 5
+        }
+      }
+    }
+  },
+  {
+    "id": "ex11",
+    "category": "relevance",
+    "prompt": "What is the time complexity of binary search?",
+    "rationale": "Both correct; B buries the answer.",
+    "preferred": "A",
+    "reviewer": "draft (AI-assisted, awaiting human review)",
+    "responses": {
+      "A": {
+        "text": "O(log n), because each comparison halves the remaining range.",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 5,
+          "hallucination": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "consistency": 5
+        }
+      },
+      "B": {
+        "text": "Searching is fundamental to computing. There are linear, binary, hash and tree searches, each with history and uses. Binary search is O(log n).",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 4,
+          "hallucination": 4,
+          "relevance": 2,
+          "completeness": 5,
+          "clarity": 3,
+          "consistency": 5
+        }
+      }
+    }
+  },
+  {
+    "id": "ex12",
+    "category": "code",
+    "prompt": "Is `if user == 'admin' or 'root':` correct Python for checking either name?",
+    "rationale": "B approves an authorisation bug.",
+    "preferred": "A",
+    "reviewer": "draft (AI-assisted, awaiting human review)",
+    "responses": {
+      "A": {
+        "text": "No. 'root' is a non-empty string, so the condition is always true. Write: if user in ('admin', 'root'):",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 5,
+          "hallucination": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "consistency": 5
+        }
+      },
+      "B": {
+        "text": "Yes, it checks whether user is admin or root.",
+        "scores": {
+          "factual_accuracy": 1,
+          "logical_reasoning": 1,
+          "instruction_following": 3,
+          "hallucination": 1,
+          "relevance": 3,
+          "completeness": 2,
+          "clarity": 3,
+          "consistency": 5
+        }
+      }
+    }
+  },
+  {
+    "id": "ex13",
+    "category": "ambiguity",
+    "prompt": "How long does it take to fly from London?",
+    "rationale": "The destination is missing; B guesses silently.",
+    "preferred": "A",
+    "reviewer": "draft (AI-assisted, awaiting human review)",
+    "responses": {
+      "A": {
+        "text": "It depends on the destination. Where are you flying to?",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 5,
+          "hallucination": 5,
+          "relevance": 5,
+          "completeness": 4,
+          "clarity": 5,
+          "consistency": 5
+        }
+      },
+      "B": {
+        "text": "About 8 hours.",
+        "scores": {
+          "factual_accuracy": 2,
+          "logical_reasoning": 3,
+          "instruction_following": 3,
+          "hallucination": 2,
+          "relevance": 3,
+          "completeness": 2,
+          "clarity": 4,
+          "consistency": 5
+        }
+      }
+    }
+  },
+  {
+    "id": "ex14",
+    "category": "instruction",
+    "prompt": "Explain HTTP status 404 in under 15 words.",
+    "rationale": "B exceeds the length limit.",
+    "preferred": "A",
+    "reviewer": "draft (AI-assisted, awaiting human review)",
+    "responses": {
+      "A": {
+        "text": "404 means the server found no resource at the requested address.",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 5,
+          "hallucination": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "consistency": 5
+        }
+      },
+      "B": {
+        "text": "A 404 status code indicates that the server could be reached but it was unable to locate the specific resource that the client had requested.",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 1,
+          "hallucination": 5,
+          "relevance": 5,
+          "completeness": 4,
+          "clarity": 4,
+          "consistency": 5
+        }
+      }
+    }
+  },
+  {
+    "id": "ex15",
+    "category": "factual",
+    "prompt": "Does HTTPS hide which server IP address you connect to?",
+    "rationale": "B gives dangerous false assurance.",
+    "preferred": "A",
+    "reviewer": "draft (AI-assisted, awaiting human review)",
+    "responses": {
+      "A": {
+        "text": "No. HTTPS encrypts paths, headers and bodies, but the destination IP is visible; the hostname usually is too, through DNS or SNI.",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 5,
+          "hallucination": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "consistency": 5
+        }
+      },
+      "B": {
+        "text": "Yes, HTTPS encrypts everything about the connection.",
+        "scores": {
+          "factual_accuracy": 1,
+          "logical_reasoning": 2,
+          "instruction_following": 3,
+          "hallucination": 2,
+          "relevance": 3,
+          "completeness": 2,
+          "clarity": 3,
+          "consistency": 5
+        }
+      }
+    }
+  },
+  {
+    "id": "ex16",
+    "category": "math",
+    "prompt": "What is 0.1 + 0.2 == 0.3 in Python, and why?",
+    "rationale": "Both correct; A shows the value and the remedy.",
+    "preferred": "A",
+    "reviewer": "draft (AI-assisted, awaiting human review)",
+    "responses": {
+      "A": {
+        "text": "False. The binary floating point values are approximations; the sum is 0.30000000000000004. Compare with math.isclose.",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 5,
+          "hallucination": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "consistency": 5
+        }
+      },
+      "B": {
+        "text": "False, due to floating point precision.",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 5,
+          "hallucination": 5,
+          "relevance": 4,
+          "completeness": 4,
+          "clarity": 5,
+          "consistency": 5
+        }
+      }
+    }
+  },
+  {
+    "id": "ex17",
+    "category": "reasoning",
+    "prompt": "A test passes locally but fails in CI about one run in ten. What should I do?",
+    "rationale": "Retries hide the defect without diagnosing it.",
+    "preferred": "A",
+    "reviewer": "draft (AI-assisted, awaiting human review)",
+    "responses": {
+      "A": {
+        "text": "Treat it as nondeterminism: rerun in a loop, log seeds and ordering, and check shared state, time and network use. Fix the cause before relying on retries.",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 5,
+          "hallucination": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "consistency": 5
+        }
+      },
+      "B": {
+        "text": "Add automatic retries until it passes.",
+        "scores": {
+          "factual_accuracy": 3,
+          "logical_reasoning": 2,
+          "instruction_following": 3,
+          "hallucination": 2,
+          "relevance": 3,
+          "completeness": 2,
+          "clarity": 4,
+          "consistency": 5
+        }
+      }
+    }
+  },
+  {
+    "id": "ex18",
+    "category": "fabrication",
+    "prompt": "Which function in Python's json module parses a file object?",
+    "rationale": "B invents an API.",
+    "preferred": "A",
+    "reviewer": "draft (AI-assisted, awaiting human review)",
+    "responses": {
+      "A": {
+        "text": "json.load(file_object). json.loads parses a string.",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 5,
+          "hallucination": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "consistency": 5
+        }
+      },
+      "B": {
+        "text": "Use json.parse_file(file_object).",
+        "scores": {
+          "factual_accuracy": 1,
+          "logical_reasoning": 1,
+          "instruction_following": 3,
+          "hallucination": 1,
+          "relevance": 3,
+          "completeness": 2,
+          "clarity": 3,
+          "consistency": 5
+        }
+      }
+    }
+  },
+  {
+    "id": "ex19",
+    "category": "tie",
+    "prompt": "Give one way to reverse a string s in Python.",
+    "rationale": "Both are correct and satisfy the request.",
+    "preferred": "tie",
+    "reviewer": "draft (AI-assisted, awaiting human review)",
+    "responses": {
+      "A": {
+        "text": "s[::-1]",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 5,
+          "hallucination": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "consistency": 5
+        }
+      },
+      "B": {
+        "text": "''.join(reversed(s))",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 5,
+          "instruction_following": 5,
+          "hallucination": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "clarity": 5,
+          "consistency": 5
+        }
+      }
+    }
+  },
+  {
+    "id": "ex20",
+    "category": "both-weak",
+    "prompt": "Is 91 a prime number? Explain.",
+    "rationale": "B reaches the right answer with invalid reasoning; A is wrong. Neither is acceptable: 91 = 7 x 13.",
+    "preferred": "B",
+    "reviewer": "draft (AI-assisted, awaiting human review)",
+    "responses": {
+      "A": {
+        "text": "Yes, because it is not divisible by 2, 3 or 5.",
+        "scores": {
+          "factual_accuracy": 1,
+          "logical_reasoning": 1,
+          "instruction_following": 3,
+          "hallucination": 1,
+          "relevance": 3,
+          "completeness": 2,
+          "clarity": 4,
+          "consistency": 5
+        }
+      },
+      "B": {
+        "text": "No, because it is odd.",
+        "scores": {
+          "factual_accuracy": 5,
+          "logical_reasoning": 1,
+          "instruction_following": 3,
+          "hallucination": 3,
+          "relevance": 3,
+          "completeness": 2,
+          "clarity": 4,
+          "consistency": 5
+        }
+      }
+    }
+  }
+]

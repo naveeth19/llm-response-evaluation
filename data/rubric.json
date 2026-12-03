@@ -1,0 +1,15 @@
+{
+  "scale": [1, 5],
+  "tie_margin": 0.25,
+  "dimensions": {
+    "factual_accuracy":      {"weight": 0.20, "question": "Are the verifiable claims true?"},
+    "logical_reasoning":     {"weight": 0.15, "question": "Do the conclusions follow from the steps?"},
+    "instruction_following": {"weight": 0.20, "question": "Were all explicit constraints met?"},
+    "hallucination":         {"weight": 0.15, "question": "5 = nothing invented; 1 = central content is invented."},
+    "relevance":             {"weight": 0.10, "question": "Does it answer what was asked, without padding?"},
+    "completeness":          {"weight": 0.10, "question": "Is anything the user needs missing?"},
+    "clarity":               {"weight": 0.05, "question": "Is it easy to read and act on?"},
+    "consistency":           {"weight": 0.05, "question": "Is it free of self-contradiction?"}
+  },
+  "caps": {"factual_accuracy": 3.0, "hallucination": 3.0, "instruction_following": 3.5}
+}
